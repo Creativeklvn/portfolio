@@ -129,6 +129,7 @@ function Portfolio() {
             <div className="skill-box">Docker</div>
              <div className="skill-box">GitOps</div>
             <div className="skill-box">GitHub Actions</div>
+                        <div className="skill-box">AWS EC2</div>
             <div className="skill-box">Digital Art</div>
             <div className="skill-box">Logo Design</div>
             <div className="skill-box">Product Design</div>
