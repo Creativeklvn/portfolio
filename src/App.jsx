@@ -1,782 +1,261 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import AOS from "aos";
 import "aos/dist/aos.css";
-import "../src/css/About.css";
+import { FaAws, FaCloud, FaDocker, FaGitAlt, FaGithub, FaInstagram, FaLinkedin, FaReact, FaXTwitter } from "react-icons/fa6";
+import { FiArrowUp, FiCode, FiMenu, FiX } from "react-icons/fi";
+import { SiAdobephotoshop, SiCoreldraw, SiKubernetes } from "react-icons/si";
 import ContactForm from "./ContactForm";
 import Services from "./Services";
-import Gallery from "./Gallery"; // add at the top
+import Gallery from "./Gallery";
+import { contributions, projects } from "./portfolioData";
+import "./App.css";
 
+const asset = (path) => `${process.env.PUBLIC_URL || ""}/${path}`;
+let aosInitialized = false;
 
-function App() {
+const navigation = [
+  ["projects", "Work"],
+  ["open-source", "Open source"],
+  ["services", "Services"],
+  ["section-five", "About"],
+  ["section-six", "Contact"],
+];
+
+const orbitIcons = [
+  ["coreldraw", SiCoreldraw],
+  ["aws", FaAws],
+  ["kubernetes", SiKubernetes],
+  ["git", FaGitAlt],
+  ["docker", FaDocker],
+  ["photoshop", SiAdobephotoshop],
+  ["cloud", FaCloud],
+  ["react", FaReact],
+];
+
+function Header() {
+  const [menuOpen, setMenuOpen] = useState(false);
+  const menuButton = useRef(null);
+  const menu = useRef(null);
+
   useEffect(() => {
-    AOS.init({
-      duration: 1200,
-      easing: "ease-in-out",
-      once: false,
-      
-    });
-     AOS.refresh();
-  }, []);
-  return <Portfolio />;
-}
+    if (!menuOpen) return;
 
-function Portfolio() {
-  // 🔹 Navbar toggle
-  const toggleMenu = () => {
-    const navbar = document.querySelector(".navbar");
-    const toggle = document.querySelector(".toggle");
-    navbar.classList.toggle("open");
-    toggle.classList.toggle("active");
-  };
+    function closeMenu() {
+      setMenuOpen(false);
+    }
 
-  useEffect(() => {
-    // ✅ Close navbar when any link is clicked
-    const navLinks = document.querySelectorAll(".navbar a");
-    const navbar = document.querySelector(".navbar");
-    const toggle = document.querySelector(".toggle");
-
-    navLinks.forEach((link) => {
-      link.addEventListener("click", () => {
-        navbar.classList.remove("open");
-        toggle.classList.remove("active");
-      });
-    });
-
-    // ✅ Lightbox for images
-    const images = document.querySelectorAll("img");
-    const lightbox = document.getElementById("lightbox");
-    const lightboxImg = document.getElementById("lightbox-img");
-    const closeBtn = document.querySelector("#lightbox .close");
-
-    images.forEach((img) => {
-      img.addEventListener("click", () => {
-        lightbox.style.display = "block";
-        lightboxImg.src = img.src;
-      });
-    });
-
-    closeBtn.onclick = () => {
-      lightbox.style.display = "none";
-    };
-
-    lightbox.onclick = (e) => {
-      if (e.target === lightbox) {
-        lightbox.style.display = "none";
+    function closeOnOutsidePress(event) {
+      if (!menu.current.contains(event.target) && !menuButton.current.contains(event.target)) {
+        closeMenu();
       }
+    }
+
+    document.addEventListener("pointerdown", closeOnOutsidePress);
+    window.addEventListener("scroll", closeMenu);
+    return () => {
+      document.removeEventListener("pointerdown", closeOnOutsidePress);
+      window.removeEventListener("scroll", closeMenu);
     };
-  }, []);
+  }, [menuOpen]);
 
-  
+  function closeOnEscape(event) {
+    if (event.key === "Escape" && menuOpen) {
+      setMenuOpen(false);
+      menuButton.current.focus();
+    }
+  }
+
   return (
-    <main>
-      <section id="section-one">
-        <header className="header">
-          <div className="logo">
-  <img 
-    src={`${process.env.PUBLIC_URL}/images/logo.webp`} 
-    alt="logo" 
-  />
-</div>
-
-          {/* Hamburger toggle button */}
-          <div className="toggle" onClick={toggleMenu}>
-            <span></span>
-            <span></span>
-            <span></span>
-          </div>
-
-          {/* Navigation menu */}
-          <nav className="navbar" id="navbar">
-            <a href="#section-one">Home</a>
-            <a href="#section-skill">Skills</a>
-            <a href="#projects">Projects</a>
-            <a href="#section-five">About</a>
-            <a href="#section-six">Contact</a>
-          </nav>
-        </header>
-      </section>
-
-      <section id="section-two">
-        <h2>Hi</h2>
-        <h1>
-          <span className="im">I'm</span>{" "}
-          <span className="name">Kelvin Uneze</span>
-        </h1>
-        <h3>
-          Web Developer <br />
-          Technical Writer <br /> UI/UX Designer <br /> Graphic Designer 
-        </h3>
-      </section>
-
-      <section id="section-three">
-        <h3>
-          I blend creativity with technical expertise to build products that are both 
-          visually appealing and highly functional.
-        </h3>
-      </section>
-
-       <section id="services">
-        <Services />
-      </section>
-
-      <section id="section-skill">
-        <div className="skills-section">
-          <h2>Skills</h2>
-          <div className="skills-container"data-aos="fade-up"data-aos-duration="700">
-            <div className="skill-box">DevOps</div>
-            <div className="skill-box">Kubernetes</div>
-            <div className="skill-box">Technical Writing</div>
-            <div className="skill-box">Docker</div>
-             <div className="skill-box">GitOps</div>
-            <div className="skill-box">GitHub Actions</div>
-                        <div className="skill-box">AWS EC2</div>
-            <div className="skill-box">Digital Art</div>
-            <div className="skill-box">Logo Design</div>
-            <div className="skill-box">Product Design</div>
-            <div className="skill-box">Wireframing</div>
-            <div className="skill-box">Prototyping</div>
-            <div className="skill-box">React</div>
-            <div className="skill-box">CSS</div>
-            <div className="skill-box">HTML</div>
-            <div className="skill-box">JavaScript</div>
-            <div className="skill-box">Helm</div>
-            <div className="skill-box">Figma</div>
-            <div className="skill-box">CorelDraw</div>
-            <div className="skill-box">Adobe Photoshop</div>
-            <div className="skill-box">Adobe Illustrator</div>
-            <div className="skill-box">Vector tracing</div>
-            <div className="skill-box">Photo Editing</div>
-          </div>
-
-          <div className="image-circle-container"data-aos="fade-in"data-aos-duration="700">
-            {[
-              ["figma.webp", ""],
-              ["corel.webp", ""],
-              ["photoshop.webp", ""],
-              ["ai.webp", ""],
-              ["vs.webp", ""],
-              ["Kubernetes.svg", ""],
-              ["gitops.png", ""],
-              ["docker.png", ""],
-            ].map(([img, name], i) => (
-    <div className="image-circle" key={i}>
-      <img
-        src={`${process.env.PUBLIC_URL}/images/skills/${img}`}
-        alt={name}
-        loading="lazy"
-      />
-      <h5>{name}</h5>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section id="projects">
-        <h1 className="title">Featured Projects</h1>
-        <p>
-          Take a look at some of my previous projects that demonstrate my design
-          and development skills.
-        </p>
-
-        <div className="projects-container">
-
-<div className="project-card"data-aos="flip-right"data-aos-duration="400">
-            <div className="banner">
-                                            <img 
-      src={`${process.env.PUBLIC_URL}/images/troxx.png`} 
-      alt="Troxx (img)" 
-    />
-            </div>
-            <h2>Troxx</h2>
-            <p className="desc">Troxx is a crypto and gift card exchange platform 
-              that allows users to buy, sell, and trade cryptocurrencies and gift cards quickly and securely.</p>
-            <div className="tags">
-              <span>Crypto</span>
-              <span>Trading</span>
-              <span>javascript</span>
-              <span>React</span>
-            </div>
-            <div className="buttons">
-              <a
-                href="https://troxx.vercel.app/"
-                className="live"
-              >
-                Visit project
-              </a>
-            </div>
-          </div>
-
-          <div className="project-card"data-aos="flip-right"data-aos-duration="200">
-            <div className="banner">
-                                            <img 
-      src={`${process.env.PUBLIC_URL}/images/ba.jpg`} 
-      alt="bank (img)" 
-    />
-            </div>
-            <h2>Internet Banking</h2>
-            <p className="desc">A fintech app built for internet banking.</p>
-            <div className="tags">
-              <span>HTML</span>
-              <span>Prototype</span>
-              <span>CSS</span>
-              <span>Figma</span>
-              <span>JavaScript</span>
-            </div>
-            <div className="buttons">
-              <a
-                href="https://www.figma.com/proto/v2C4ZcTA90f13NNMlpYop3/Untitled?page-id=0%3A1&node-id=90-31&p=f&viewport=375%2C387%2C0.11&t=toLqogNKDjgQoCBv-1&scaling=scale-down&content-scaling=fixed&starting-point-node-id=90%3A26"
-                className="live"
-              >
-                View project
-              </a>
-            </div>
-          </div>
-
-
-       <div className="project-card"data-aos="flip-right"data-aos-duration="600">
-            <div className="banner">
-                              <img 
-      src={`${process.env.PUBLIC_URL}/images/star.jpg`} 
-      alt="Starlife movies (img)" 
-    />
-            </div>
-            <h2>Starlife Movies</h2>
-            <p className="desc">
-              A web app that lets users discover trending movies, cartoons, TV series, and watch trailers.
-            </p>
-            <div className="tags">
-              <span>Entertainment website</span>
-              <span>React</span>
-            </div>
-            <div className="buttons">
-              <a
-                href="https://starlifemovies.vercel.app/"
-                className="live"
-              >
-                Visit project
-              </a>
-            </div>
-          </div>
-
-
-          <div className="project-card"data-aos="flip-right"data-aos-duration="600">
-            <div className="banner">
-                                            <img 
-      src={`${process.env.PUBLIC_URL}/images/delivery.jpg`} 
-      alt="User Authentication Screen (img)" 
-    />
-            </div>
-            <h2>Fast Delivery</h2>
-            <p className="desc">A web app for Logistics.</p>
-            <div className="tags">
-              <span>Figma</span>
-              <span>Wireframe</span>
-              <span>Prototype</span>
-            </div>
-            <div className="buttons">
-              <a
-                href="https://www.figma.com/proto/PaeHWshARGoYP1gknROoFY/Fast-Delivery-Dispatch?node-id=0-1&t=XbysMYxhQXDGUoKF-1"
-                className="live"
-              >
-                View project
-              </a>
-            </div>
-          </div>
-
-
-          <div className="project-card"data-aos="flip-right"data-aos-duration="400">
-            <div className="banner">
-                              <img 
-      src={`${process.env.PUBLIC_URL}/images/look.png`} 
-      alt="mylook (img)" 
-    />
-            </div>
-            <h2>My Look</h2>
-            <p className="desc">
-              My Look is a go-to web app for effortless photo editing.
-Style your images in seconds with intuitive tools, all while keeping your data safe and secure.
-            </p>
-            <div className="tags">
-              <span>Figma</span>
-              <span>React</span>
-              <span>Javascript</span>
-            </div>
-            <div className="buttons">
-              <a
-                href="https://stylemylook.netlify.app/"
-                className="live"
-              >
-                Visit project
-              </a>
-            </div>
-          </div>
-
-   
-        </div>
-        
-      </section>
-
-      <section id="section-four">
-        <Gallery />
-      </section>
-
-      <div id="lightbox">
-        <span className="close">&times;</span>
-        <img id="lightbox-img" src="" alt="lightbox" />
+    <header className="site-header" onKeyDown={closeOnEscape}>
+      <div className="shell header-inner">
+        <a className="brand" href="#section-one" onClick={() => setMenuOpen(false)}>
+          <span className="brand-mark" aria-hidden="true"><FiCode /></span>
+          Kelvin Uneze
+        </a>
+        <button ref={menuButton} className="menu-button" type="button" aria-label={menuOpen ? "Close menu" : "Open menu"} aria-expanded={menuOpen} aria-controls="site-nav" onClick={() => setMenuOpen(!menuOpen)}>
+          {menuOpen ? <FiX /> : <FiMenu />}
+        </button>
+        <nav ref={menu} id="site-nav" className={menuOpen ? "site-nav is-open" : "site-nav"} aria-label="Main navigation">
+          {navigation.map(([id, label]) => <a key={id} href={`#${id}`} onClick={() => setMenuOpen(false)}>{label}</a>)}
+        </nav>
       </div>
-
-
-<section className="open-source" id="open-source">
-  <div className="open-source-container">
-    <div className="section-heading">
-      <h2>Open Source</h2>
-      <p>Merged upstream work</p>
-    </div>
-
-    <div className="pr-grid">
-
-      {/* Kubernetes PR #56252 */}
-      <article className="pr-card">
-        <div className="pr-card-header">
-          <span className="pr-project">Kubernetes</span>
-          <img
-            src="/images/kubernetes-logo.png"
-            alt="Kubernetes logo"
-            className="pr-logo"
-          />
-        </div>
-
-        <h3>PR #56252</h3>
-
-        <p>
-          Restructured the CertificateSigningRequest documentation,
-          added a YAML manifest-based CSR workflow, clarified
-          signer-specific valid usages, and cross-referenced a
-          hands-on client-certificate tutorial.
-        </p>
-
-        <a
-          href="https://github.com/kubernetes/website/pull/56252"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          View PR →
-        </a>
-      </article>
-
-      {/* Kubernetes PR #56421 */}
-      <article className="pr-card">
-        <div className="pr-card-header">
-          <span className="pr-project">Kubernetes</span>
-          <img
-            src="/images/kubernetes-logo.png"
-            alt="Kubernetes logo"
-            className="pr-logo"
-          />
-        </div>
-
-        <h3>PR #56421</h3>
-
-        <p>
-          Added a "See also" reference linking the Gateway API
-          documentation to the official Gateway API TLS Guide,
-          helping readers find HTTPS and TLS listener configuration
-          guidance.
-        </p>
-
-        <a
-          href="https://github.com/kubernetes/website/pull/56421"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          View PR →
-        </a>
-      </article>
-
-      {/* Kubernetes PR #54858 */}
-      <article className="pr-card">
-        <div className="pr-card-header">
-          <span className="pr-project">Kubernetes</span>
-          <img
-            src="/images/kubernetes-logo.png"
-            alt="Kubernetes logo"
-            className="pr-logo"
-          />
-        </div>
-
-        <h3>PR #54858</h3>
-
-        <p>
-          Fixed a broken readinessProbe example by updating the
-          command to run through <code>/bin/sh -c</code>, ensuring
-          it works reliably across containers where cat is not
-          directly on PATH.
-        </p>
-
-        <a
-          href="https://github.com/kubernetes/website/pull/54858"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          View PR →
-        </a>
-      </article>
-
-      {/* Kubernetes PR #55998 */}
-      <article className="pr-card">
-        <div className="pr-card-header">
-          <span className="pr-project">Kubernetes</span>
-          <img
-            src="/images/kubernetes-logo.png"
-            alt="Kubernetes logo"
-            className="pr-logo"
-          />
-        </div>
-
-        <h3>PR #55998</h3>
-
-        <p>
-          Clarified the "Connecting Applications with Services"
-          tutorial by specifying that TLS keys and certificates must
-          be base64-encoded when written directly into a YAML manifest.
-        </p>
-
-        <a
-          href="https://github.com/kubernetes/website/pull/55998"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          View PR →
-        </a>
-      </article>
-
-      {/* HAMi PR #737 */}
-      <article className="pr-card">
-        <div className="pr-card-header">
-          <span className="pr-project">Project HAMi</span>
-          <img
-            src="/images/hami-logo.png"
-            alt="Project HAMi logo"
-            className="pr-logo"
-          />
-        </div>
-
-        <h3>PR #737 Open</h3>
-
-        <p>
-          Expanded Lab 1 to support AWS EC2 GPU instances alongside the
-          existing Google Cloud setup, including provider-specific tabs,
-          AWS CLI provisioning, version compatibility guidance, and
-          kernel configuration fixes.
-        </p>
-
-        <a
-          href="https://github.com/Project-HAMi/website/pull/737"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          View PR →
-        </a>
-      </article>
-
-      {/* HAMi PR #757 */}
-      <article className="pr-card">
-        <div className="pr-card-header">
-          <span className="pr-project">Project HAMi</span>
-          <img
-            src="/images/hami-logo.png"
-            alt="Project HAMi logo"
-            className="pr-logo"
-          />
-        </div>
-
-        <h3>PR #757 Open</h3>
-
-        <p>
-          Updated the GPU partitioning Lab 3 documentation to fix the
-          AWS EC2 workflow, adding steps to copy example YAML manifests
-          from the local machine to the EC2 instance using scp and
-          clarifying AWS and GCP workflow differences.
-        </p>
-
-        <a
-          href="https://github.com/Project-HAMi/website/pull/757"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          View PR →
-        </a>
-      </article>
-
-      {/* HAMi PR #710 */}
-      <article className="pr-card">
-        <div className="pr-card-header">
-          <span className="pr-project">Project HAMi</span>
-          <img
-            src="/images/hami-logo.png"
-            alt="Project HAMi logo"
-            className="pr-logo"
-          />
-        </div>
-
-        <h3>PR #710</h3>
-
-        <p>
-          Improved terminology consistency in HAMi's core architecture
-          documentation by standardizing the "in-container resource
-          control" wording across current and versioned documentation.
-        </p>
-
-        <a
-          href="https://github.com/Project-HAMi/website/pull/710"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          View PR →
-        </a>
-      </article>
-
-
-      {/* KubeStellar PR #2709 */}
-      <article className="pr-card">
-        <div className="pr-card-header">
-          <span className="pr-project">KubeStellar</span>
-          <img
-            src="/images/kubestellar-logo.png"
-            alt="KubeStellar logo"
-            className="pr-logo"
-          />
-        </div>
-
-        <h3>PR #2709</h3>
-
-        <p>
-          Clarified the AI missions setup guide by specifying the
-          exact options to select when creating a new mission and
-          standardizing capitalization of "Kubernetes".
-        </p>
-
-        <a
-          href="https://github.com/kubestellar/docs/pull/2709"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          View PR →
-        </a>
-      </article>
-
-
-      {/* KubeStellar PR #2256 */}
-      <article className="pr-card">
-        <div className="pr-card-header">
-          <span className="pr-project">KubeStellar</span>
-          <img
-            src="/images/kubestellar-logo.png"
-            alt="KubeStellar logo"
-            className="pr-logo"
-          />
-        </div>
-
-        <h3>PR #2256</h3>
-
-        <p>
-          Added a GitHub Actions workflow to automatically run 
-          markdownlint on Markdown and MDX files during pull requests 
-          targeting the main branch.
-        </p>
-
-        <a
-          href="https://github.com/kubestellar/docs/pull/2494"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          View PR →
-        </a>
-      </article>
-
-      {/* KubeStellar PR #2252 */}
-      <article className="pr-card">
-        <div className="pr-card-header">
-          <span className="pr-project">KubeStellar</span>
-          <img
-            src="/images/kubestellar-logo.png"
-            alt="KubeStellar logo"
-            className="pr-logo"
-          />
-        </div>
-
-        <h3>PR #2252</h3>
-
-        <p>
-          Updated the KubeStellar documentation to accurately
-          identify the controller installation runbook.
-        </p>
-
-        <a
-          href="https://github.com/kubestellar/console-kb/pull/2252"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          View PR →
-        </a>
-      </article>
-
-      {/* KubeStellar PR #2687 */}
-      <article className="pr-card">
-        <div className="pr-card-header">
-          <span className="pr-project">KubeStellar</span>
-          <img
-            src="/images/kubestellar-logo.png"
-            alt="KubeStellar logo"
-            className="pr-logo"
-          />
-        </div>
-
-        <h3>PR #2687</h3>
-
-        <p>
-          Fixed CONTRIBUTING.md by restoring the correct existing
-          markdownlint command reference.
-        </p>
-
-        <a
-          href="https://github.com/kubestellar/docs/pull/2687"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          View PR →
-        </a>
-      </article>
-
-    </div>
-  </div>
-</section>
-
-
-
-<section className="portfolio" id="portfolio">
-  <div className="portfolio-container">
-    <h2>Resume</h2>
-
-
-    <div className="resume-card">
-      <div>
-        <h3>Kelvin Uneze</h3>
-        <p>View or download my resume to learn more about my experience and skills.</p>
-      </div>
-
-      <div className="resume-actions">
-        <a
-          href="/Kelvin-Uneze-Resume.pdf"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="resume-btn"
-        >
-          View
-        </a>
-
-        <a
-          href="/Kelvin-Uneze-Resume.pdf"
-          download
-          className="resume-btn secondary"
-        >
-          Download
-        </a>
-      </div>
-    </div>
-  </div>
-</section>
-
-      <section id="section-five">
-        <div className="about-container"data-aos="fade-up"data-aos-duration="700">
-
-          <div className="about-text">
-            <h2>About</h2>
-            <h4>Discover My Story</h4>
-            <p>
-         I’m a passionate and versatile <b>Web Developer, Technical Writer, UI/UX Designer,
-          and Graphic Designer</b> with a strong focus on creating visually appealing,
-          and responsive digital experiences. Combining creativity with technical expertise to design 
-          engaging interfaces, develop modern web applications, and create accurate technical documentation. 
-          I actively contribute to open-source projects, including documentation and development within 
-          the Kubernetes and KubeStellar ecosystems, helping improve technical documentation, developer 
-          resources, and community-driven initiatives.
-
-My technical interests span cloud-native technologies, Kubernetes, DevOps, Linux, containerization, 
-distributed systems, infrastructure automation, and modern web development. I'm passionate about exploring 
-emerging technologies, contributing to open-source software, and building scalable, secure, and developer-centric solutions.
-
-            </p>
-          </div>
-
-          <div className="about-image">
-                <img 
-      src={`${process.env.PUBLIC_URL}/images/imgg.jpg`} 
-      alt="X (img)" 
-    />
-          </div>
-        </div>
-      </section>
-
-      <section id="section-six">
-        <h2>Get In Touch</h2>
-        <p>Have a project in mind or want to discuss potential opportunities? Feel free to reach out!</p>
-        
-        
-          <ContactForm />
-        
-      <div className="touc">
-          <a href="https://github.com/Creativeklvn">
-            <div className="reach-out">
-                  <img 
-      src={`${process.env.PUBLIC_URL}/images/git.png`} 
-      alt="X (Twitter)" 
-    />
-            </div>
-          </a>
-          <a href="https://www.instagram.com/kelvin.uneze">
-            <div className="reach-out">
-                  <img 
-      src={`${process.env.PUBLIC_URL}/images/insta.png`} 
-      alt="X (Twitter)" 
-    />
-            </div>
-          </a>
-          <a href="https://www.linkedin.com/in/kelvin-uneze-446a64144">
-            <div className="reach-out">
-                  <img 
-      src={`${process.env.PUBLIC_URL}/images/link.png`} 
-      alt="X (Twitter)" 
-    />
-            </div>
-          </a>
-          <a href="https://x.com/creative_klvn">
-            <div className="reach-out">
-                  <img 
-      src={`${process.env.PUBLIC_URL}/images/X.webp`} 
-      alt="X (Twitter)" 
-    />
-            </div>
-          </a>
-        </div>
-
-        <div className="country">
-          <h3>
-            <a href="mailto:kelvinuneze@gmail.com">kelvinuneze@gmail.com</a>
-          </h3>
-        </div>
-                {/* ✅ Add Contact Form before footer */}
-      </section>
-
-      <section id="section-seven">
-        <div className="end">
-          
-          <p>  © {new Date().getFullYear()}  Kelvin Uneze (All Rights Reserved)</p>
-        </div>
-      </section>
-    </main>
+    </header>
   );
 }
 
-export default App;
+function Hero() {
+  const technologies = ["React", "AWS", "Kubernetes", "Docker", "Figma", "JavaScript", "Git"];
+
+  return (
+    <section className="shell hero" id="section-one">
+      <div className="hero-copy">
+        <p className="eyebrow">Web developer, technical writer, AWS Cloud developer & Graphic Designer</p>
+        <h1>Code, cloud<br />& <em>craft.</em></h1>
+        <p className="hero-description">I build websites and web applications, develop cloud solutions, write docs for open-source tools, and create visual identities.</p>
+        <div className="actions">
+          <a className="button primary" href="#projects">Explore my work</a>
+          <a className="button secondary" href="#section-six">Get in touch</a>
+        </div>
+      </div>
+      <div className="hero-art">
+        <div className="orbit orbit-one" aria-hidden="true" />
+        <div className="orbit orbit-two" aria-hidden="true" />
+        <div className="portrait"><img src={asset("images/imgg.jpg")} alt="Kelvin Uneze" width="504" height="640" fetchPriority="high" /></div>
+        {orbitIcons.map(([name, Icon]) => (
+          <span key={name} className={`orbit-icon orbit-icon-${name}`} aria-hidden="true"><Icon /></span>
+        ))}
+      </div>
+      <div className="hero-tools">
+        <div className="hero-tools-track">
+          {[false, true].map((duplicate) => (
+            <ul className="hero-tools-list" key={String(duplicate)} aria-label="Featured technologies" aria-hidden={duplicate || undefined}>
+              {technologies.map((tool) => <li key={tool}>{tool}</li>)}
+            </ul>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+const projectTypeLabels = {
+  "Web apps": "Web application",
+  Websites: "Website",
+  Prototypes: "Figma prototype",
+};
+
+function Projects() {
+  const [category, setCategory] = useState("All work");
+  const visible = category === "All work" ? projects : projects.filter((project) => project.category === category);
+
+  return (
+    <section className="shell section-block" id="projects">
+      <div className="section-heading split-heading">
+        <h2>Selected work<span>.</span></h2>
+        <div className="filters" role="group" aria-label="Filter projects">
+          {["All work", ...Object.keys(projectTypeLabels)].map((item) => (
+            <button key={item} type="button" aria-pressed={category === item} onClick={() => setCategory(item)}>{item}</button>
+          ))}
+        </div>
+      </div>
+      <div className="project-grid">
+        {visible.map(({ title, category: type, image, description, url }) => (
+          <article className="project-card" key={title} data-aos="flip-left">
+            <a className="project-image" href={url} aria-label={`Explore ${title}`}>
+              <img src={asset(`images/${image}`)} alt="" loading="lazy" />
+            </a>
+            <div className="project-copy">
+              <p className="eyebrow">{projectTypeLabels[type]}</p>
+              <h3>{title}</h3>
+              <p>{description}</p>
+              <a className="text-link" href={url}>{type === "Prototypes" ? "View prototype" : "Visit project"}</a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+function OpenSource() {
+  const [expanded, setExpanded] = useState(false);
+  return (
+    <section className="source-section section-block" id="open-source">
+      <div className="shell">
+        <div className="section-heading">
+          <h2>Open source<span>.</span></h2>
+          <p>Documentation and developer workflows I’ve contributed upstream.</p>
+        </div>
+        <div className="source-list" id="contribution-list">
+          {(expanded ? contributions : contributions.slice(0, 4)).map(({ project, image, description, url }) => (
+            <article className="source-row" key={url}>
+              <div className="source-project"><img src={asset(`images/${image}`)} alt="" loading="lazy" /><h3>{project}</h3></div>
+              <p>{description}</p>
+              <a className="text-link" href={url} aria-label={`${project} pull request ${url.split("/").pop()}`}>PR #{url.split("/").pop()}</a>
+            </article>
+          ))}
+        </div>
+        <button className="button secondary" type="button" aria-expanded={expanded} aria-controls="contribution-list" onClick={() => setExpanded(!expanded)}>
+          {expanded ? "Show fewer contributions" : "View all contributions"}
+        </button>
+      </div>
+    </section>
+  );
+}
+
+function About() {
+  const resume = asset("Kelvin-Uneze-Resume.pdf");
+  return (
+    <section className="shell section-block about-grid" id="section-five">
+      <div className="section-heading">
+        <h2>About me<span>.</span></h2>
+        <p>I’m a full-stack web developer, technical writer, AWS cloud developer, and graphic designer. I build frontend interfaces and backend services, integrate APIs, and develop cloud solutions.</p>
+        <p>I contribute to open-source projects, including documentation and development within the Kubernetes and KubeStellar ecosystems, helping improve technical documentation, developer resources, and community-driven initiatives. My technical interests span cloud-native technologies, Kubernetes, DevOps, Linux, containerization, distributed systems, infrastructure automation, and modern web development.</p>
+        <div className="actions" id="portfolio">
+          <a className="button primary" href={resume}>View résumé</a>
+          <a className="button secondary" href={resume} download>Download PDF</a>
+        </div>
+      </div>
+      <div className="toolkit" id="section-skill">
+        <h3>Toolkit</h3>
+        {[
+          ["Web", "React · JavaScript · HTML & CSS · REST APIs"],
+          ["Cloud & DevOps", "AWS · Kubernetes · Docker · Helm · GitOps · GitHub Actions"],
+          ["Design", "Figma · Photoshop · Illustrator · CorelDRAW"],
+        ].map(([label, tools]) => <div className="toolkit-row" key={label}><h4>{label}</h4><p>{tools}</p></div>)}
+      </div>
+    </section>
+  );
+}
+
+export default function App() {
+  useEffect(() => {
+    if (!aosInitialized) {
+      AOS.init({ duration: 500, easing: "ease-in-out", offset: 120, once: true });
+      aosInitialized = true;
+    }
+
+    const id = window.location.hash.slice(1);
+    document.getElementById(id)?.scrollIntoView();
+  }, []);
+
+  return (
+    <>
+      <a className="skip-link" href="#main-content">Skip to content</a>
+      <Header />
+      <main id="main-content" tabIndex={-1}>
+        <Hero />
+        <Projects />
+        <OpenSource />
+        <div className="shell section-block" id="services"><Services /></div>
+        <section className="shell section-block" aria-labelledby="gallery-title">
+          <div className="section-heading"><h2 id="gallery-title">Design gallery<span>.</span></h2></div>
+          <Gallery />
+        </section>
+        <About />
+        <section className="contact-section" id="section-six">
+          <div className="shell contact-grid">
+            <div className="section-heading">
+              <h2>Let’s talk<span>.</span></h2>
+              <p>Have a project in mind or want to discuss an opportunity?</p>
+            </div>
+            <ContactForm />
+          </div>
+        </section>
+      </main>
+      <footer className="shell site-footer" id="section-seven">
+        <small>© {new Date().getFullYear()} Kelvin Uneze</small>
+        <div className="footer-contact">
+          <a className="text-link footer-email" href="mailto:kelvinuneze@gmail.com">kelvinuneze@gmail.com</a>
+          <nav className="socials" aria-label="Social media">
+            <a href="https://github.com/Creativeklvn" aria-label="GitHub"><FaGithub aria-hidden="true" /></a>
+            <a href="https://www.linkedin.com/in/kelvin-uneze-446a64144" aria-label="LinkedIn"><FaLinkedin aria-hidden="true" /></a>
+            <a href="https://www.instagram.com/kelvin.uneze" aria-label="Instagram"><FaInstagram aria-hidden="true" /></a>
+            <a href="https://x.com/creative_klvn" aria-label="X"><FaXTwitter aria-hidden="true" /></a>
+          </nav>
+        </div>
+        <a href="#section-one"><FiArrowUp aria-hidden="true" /> Back to top</a>
+      </footer>
+    </>
+  );
+}
