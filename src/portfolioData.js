@@ -1,5 +1,12 @@
 export const projects = [
   {
+    "title": "Creative ArtHouse",
+    "image": "previews/creative.png",
+    "description": "Creative ArtHouse is an e-commerce storefront for artwork, prints, merchandise and personalised products.",
+    "url": "https://creativearthouse.app/",
+    "category": "Web apps"
+  },
+  {
     "title": "Troxx",
     "image": "previews/troxx.jpg",
     "description": "Troxx is a crypto and gift card exchange platform that allows users to buy, sell, and trade cryptocurrencies and gift cards quickly and securely.",
