@@ -92,6 +92,17 @@ p { color: var(--muted); }
 .filters button:hover { border-color: var(--violet); }
 .filters button[aria-pressed="true"] { background: var(--violet); border-color: var(--violet); color: var(--bg); font-weight: 700; }
 .project-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; }
+.sip-and-paint-videos { max-width: 46rem; }
+.sip-and-paint-videos video {
+  display: block;
+  width: 100%;
+  max-width: 22rem;
+  aspect-ratio: 9 / 16;
+  object-fit: contain;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+}
 .project-card { overflow: hidden; background: var(--surface); border: 1px solid var(--line); border-radius: 1rem; }
 .project-card:first-child { grid-column: 1 / -1; display: grid; grid-template-columns: 1.65fr 1fr; align-items: stretch; }
 .project-image { display: block; aspect-ratio: 1.45; overflow: hidden; background: #272333; }

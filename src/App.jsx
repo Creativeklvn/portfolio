@@ -17,6 +17,7 @@ const navigation = [
   ["projects", "Work"],
   ["open-source", "Open source"],
   ["services", "Services"],
+  ["sip-and-paint", "Sip & Paint"],
   ["section-five", "About"],
   ["section-six", "Contact"],
 ];
@@ -231,6 +232,23 @@ export default function App() {
         <section className="shell section-block" aria-labelledby="gallery-title">
           <div className="section-heading"><h2 id="gallery-title">Design gallery<span>.</span></h2></div>
           <Gallery />
+        </section>
+        <section className="shell section-block" id="sip-and-paint" aria-labelledby="sip-and-paint-title">
+          <div className="section-heading">
+            <h2 id="sip-and-paint-title">Sip &amp; Paint<span>.</span></h2>
+          </div>
+          <div className="project-grid sip-and-paint-videos">
+            {["v1.mp4", "v2.mp4"].map((filename, index) => (
+              <video
+                key={filename}
+                src={asset(`videos/sip-paint/${filename}`)}
+                aria-label={`Sip & Paint highlight ${index + 1}`}
+                controls
+                playsInline
+                preload="metadata"
+              />
+            ))}
+          </div>
         </section>
         <About />
         <section className="contact-section" id="section-six">
