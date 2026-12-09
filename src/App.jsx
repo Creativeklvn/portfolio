@@ -17,7 +17,6 @@ const navigation = [
   ["projects", "Work"],
   ["open-source", "Open source"],
   ["services", "Services"],
-  ["sip-and-paint", "Sip & Paint"],
   ["section-five", "About"],
   ["section-six", "Contact"],
 ];
@@ -158,49 +157,6 @@ function Projects() {
   );
 }
 
-function SipAndPaint() {
-  const videos = useRef(null);
-  const [paused, setPaused] = useState(false);
-
-  function togglePlayback() {
-    for (const video of videos.current.querySelectorAll("video")) {
-      if (paused) {
-        video.play().catch(() => {});
-      } else {
-        video.pause();
-      }
-    }
-    setPaused(!paused);
-  }
-
-  return (
-    <section className="shell section-block" id="sip-and-paint" aria-labelledby="sip-and-paint-title">
-      <div className="sip-and-paint-layout">
-        <div className="sip-and-paint-copy">
-          <h2 id="sip-and-paint-title">Sip &amp; Paint<span>.</span></h2>
-          <p>Sip &amp; Paint brings people together around a canvas. It’s a chance to slow down, experiment with colour, and make something of your own in good company. The videos capture moments from the session.</p>
-          <button className="button secondary" type="button" onClick={togglePlayback} aria-controls="sip-and-paint-videos">
-            {paused ? "Play videos" : "Pause videos"}
-          </button>
-        </div>
-        <div className="sip-and-paint-videos" id="sip-and-paint-videos" ref={videos}>
-          {["v1.mp4", "v2.mp4"].map((filename, index) => (
-            <video
-              key={filename}
-              src={asset(`videos/sip-paint/${filename}`)}
-              aria-label={`Sip & Paint highlight ${index + 1}`}
-              autoPlay
-              muted
-              loop
-              playsInline
-            />
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
-
 function OpenSource() {
   const [expanded, setExpanded] = useState(false);
   return (
@@ -276,7 +232,6 @@ export default function App() {
           <div className="section-heading"><h2 id="gallery-title">Design gallery<span>.</span></h2></div>
           <Gallery />
         </section>
-        <SipAndPaint />
         <About />
         <section className="contact-section" id="section-six">
           <div className="shell contact-grid">
