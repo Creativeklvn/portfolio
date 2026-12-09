@@ -92,16 +92,30 @@ p { color: var(--muted); }
 .filters button:hover { border-color: var(--violet); }
 .filters button[aria-pressed="true"] { background: var(--violet); border-color: var(--violet); color: var(--bg); font-weight: 700; }
 .project-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; }
-.sip-and-paint-videos { max-width: 46rem; }
+.sip-and-paint-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+  align-items: center;
+  gap: clamp(1.5rem, 4vw, 4rem);
+  padding: clamp(1.25rem, 4vw, 3.5rem);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 1.5rem;
+}
+.sip-and-paint-copy h2 { font-size: clamp(2.65rem, 6vw, 5rem); }
+.sip-and-paint-copy p { max-width: 34ch; margin-block: 1rem 1.5rem; }
+.sip-and-paint-videos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(.5rem, 2vw, 1.25rem); }
 .sip-and-paint-videos video {
   display: block;
   width: 100%;
-  max-width: 22rem;
   aspect-ratio: 9 / 16;
   object-fit: contain;
-  background: var(--surface);
+  background: var(--bg);
   border: 1px solid var(--line);
   border-radius: 1rem;
+}
+@media (max-width: 760px) {
+  .sip-and-paint-layout { grid-template-columns: minmax(0, 1fr); }
 }
 .project-card { overflow: hidden; background: var(--surface); border: 1px solid var(--line); border-radius: 1rem; }
 .project-card:first-child { grid-column: 1 / -1; display: grid; grid-template-columns: 1.65fr 1fr; align-items: stretch; }
